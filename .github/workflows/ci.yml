@@ -1,0 +1,23 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: environment/data/task
+    steps:
+      - uses: actions/checkout@v4
+      - name: Header matches verifier copy
+        working-directory: .
+        run: cmp environment/data/task/include/kv_api.h verifier/pristine_api.h
+      - name: Unit tests
+        run: make test
+      - name: ASan + UBSan
+        run: make asan
+      - name: TSan
+        run: |
+          sudo sysctl vm.mmap_rnd_bits=28 || true
+          make tsan
