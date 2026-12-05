@@ -1,0 +1,26 @@
+name: check
+on: [push, workflow_dispatch]
+jobs:
+  kv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage 1 and 2 unit tests
+        run: |
+          cd verifier/ref
+          for t in test_pager test_btree; do
+            gcc -std=c11 -Wall -Wextra -Werror -pthread -Iinclude -O1 -g -fsanitize=address,undefined tests/$t.c -o /tmp/$t
+            /tmp/$t
+          done
+      - name: Reference engine against the visible tests
+        run: |
+          mkdir -p /tmp/kvbox
+          cp -r environment/data/task/. /tmp/kvbox/
+          cp verifier/reference_kv.c /tmp/kvbox/src/kv.c
+          cd /tmp/kvbox
+          make test && make asan && make tsan
+      - name: Crash and bit-rot test
+        run: |
+          cd /tmp/kvbox
+          gcc -std=c11 -Wall -Wextra -Werror -pthread -Iinclude -O1 -g -fsanitize=address,undefined src/kv.c "$GITHUB_WORKSPACE/verifier/ref/tests/test_crash.c" -o /tmp/tc
+          /tmp/tc
