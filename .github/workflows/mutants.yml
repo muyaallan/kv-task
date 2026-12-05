@@ -1,0 +1,36 @@
+name: mutants
+on: [push, workflow_dispatch]
+jobs:
+  mutants:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reference survives every suite; every naive answer is killed
+        run: |
+          set -u
+          T="$GITHUB_WORKSPACE"
+          TESTS="$T/verifier/ref/tests"
+          INC="$T/environment/data/task/include"
+          suites() {
+            local c="$1" r=""
+            gcc -std=c11 -Wall -Wextra -Werror -pthread -I"$INC" -O2 "$c" "$T/environment/data/task/tests/test_kv.c" -o /tmp/s_visible || { echo "compile-error"; return; }
+            /tmp/s_visible >/dev/null 2>&1 || r="$r visible"
+            for s in semantics crash mem; do
+              gcc -std=c11 -Wall -Wextra -Werror -pthread -I"$INC" -O2 "$c" "$TESTS/test_$s.c" -o "/tmp/s_$s" || { echo "compile-error"; return; }
+              timeout 900 "/tmp/s_$s" >/dev/null 2>&1 || r="$r $s"
+            done
+            echo "$r"
+          }
+          ref="$(suites "$T/verifier/reference_kv.c")"
+          echo "reference fails: [${ref}]"
+          [ -z "${ref// /}" ] || { echo "reference must pass every suite"; exit 1; }
+          status=0
+          for f in "$T"/references/naive_*.txt; do
+            d="$(mktemp -d)"
+            APP_ROOT="$d" python3 "$f"
+            out="$(suites "$d/src/kv.c")"
+            echo "$(basename "$f") fails: [${out}]"
+            case "$out" in *compile-error*) echo "NOT A VALID ANSWER (does not compile): $f"; status=1 ;; esac
+            [ -n "${out// /}" ] || { echo "SURVIVED every suite: $f"; status=1; }
+          done
+          exit $status
