@@ -5,6 +5,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: muyaallan/kv-task-verifier
+          ssh-key: ${{ secrets.VERIFIER_DEPLOY_KEY }}
+          path: verifier
       - name: Reference survives every suite; every naive answer is killed
         run: |
           set -u
