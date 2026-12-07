@@ -30,7 +30,7 @@ jobs:
           echo "reference fails: [${ref}]"
           [ -z "${ref// /}" ] || { echo "reference must pass every suite"; exit 1; }
           status=0
-          for f in "$T"/references/naive_*.txt; do
+          for f in "$T"/verifier/references/naive_*.txt; do
             d="$(mktemp -d)"
             APP_ROOT="$d" python3 "$f"
             out="$(suites "$d/src/kv.c")"
