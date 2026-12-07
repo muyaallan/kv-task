@@ -8,7 +8,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: muyaallan/kv-task-verifier
-          token: ${{ secrets.VERIFIER_TOKEN }}
+          ssh-key: ${{ secrets.VERIFIER_DEPLOY_KEY }}
           path: verifier
       - name: Reference survives every suite; every naive answer is killed
         run: |
