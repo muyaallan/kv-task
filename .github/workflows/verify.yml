@@ -1,5 +1,8 @@
 name: verify
 on: [push, workflow_dispatch]
+permissions:
+  contents: read
+
 jobs:
   score:
     runs-on: ubuntu-24.04
@@ -10,6 +13,7 @@ jobs:
         with:
           repository: muyaallan/kv-task-verifier
           ssh-key: ${{ secrets.VERIFIER_DEPLOY_KEY }}
+          persist-credentials: false
           path: verifier
 
       - name: Header matches verifier copy

@@ -1,5 +1,8 @@
 name: check
 on: [push, workflow_dispatch]
+permissions:
+  contents: read
+
 jobs:
   kv:
     runs-on: ubuntu-latest
@@ -9,6 +12,7 @@ jobs:
         with:
           repository: muyaallan/kv-task-verifier
           ssh-key: ${{ secrets.VERIFIER_DEPLOY_KEY }}
+          persist-credentials: false
           path: verifier
       - name: Stage 1 and 2 unit tests
         run: |
