@@ -1,5 +1,8 @@
 name: mutants
 on: [push, workflow_dispatch]
+permissions:
+  contents: read
+
 jobs:
   mutants:
     runs-on: ubuntu-latest
@@ -9,6 +12,7 @@ jobs:
         with:
           repository: muyaallan/kv-task-verifier
           ssh-key: ${{ secrets.VERIFIER_DEPLOY_KEY }}
+          persist-credentials: false
           path: verifier
       - name: Reference survives every suite; every naive answer is killed
         run: |
