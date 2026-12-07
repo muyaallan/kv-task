@@ -43,14 +43,8 @@ kv-task/
 |   |-- src/kv.c                  #   starter implementation (in-memory)
 |   |-- tests/test_kv.c           #   visible test suite
 |   `-- Makefile                  #   make test | asan | tsan
-|-- verifier/                     # hidden from the solver
-|   |-- report.py                 #   scores /app/src and writes /out/reward.json
-|   |-- test_score.py             #   pytest entry point that runs report.py
-|   |-- include/kv_api.h          #   pristine header the scorer builds against
-|   |-- tests/                    #   scoring tests (visible suite, semantics, crash, memory)
-|   |-- reference_kv.c            #   reference engine (the gold answer)
-|   `-- ref/                      #   reference source split into parts, with its own tests
-`-- .github/workflows/            # CI: verify, check, ci, mutants
+|-- references/                   # naive answers used by the mutants workflow
+`-- .github/workflows/            # ci (public); verify, check, mutants (use the private verifier)
 ```
 
 ## How to use it
@@ -69,16 +63,16 @@ make tsan    # ThreadSanitizer
 
 ### As a task author or maintainer
 
-The `verify` workflow in `.github/workflows/verify.yml` lays out the verifier, scores the reference answer, then scores a deliberately broken and an empty submission. The reference should score full marks and the others zero. Read the `PASS` / `FAIL` lines in the log, because the script exits 0 even when steps fail.
+The hidden verifier (scorer, reference engine and scoring tests) lives in a separate private repository, `muyaallan/kv-task-verifier`. The `verify`, `check` and `mutants` workflows check it out into `verifier/` using a read-only deploy key stored as the `VERIFIER_DEPLOY_KEY` secret. The public `ci` workflow only builds and tests `environment/data/task/`.
 
-To run the scorer by hand on Linux:
+To run the scorer by hand on Linux, clone the private repository to `verifier/` and run:
 
-```bash
+```
 APP_ROOT=/path/to/app OUT_DIR=/tmp/out python3 verifier/report.py
 cat /tmp/out/reward.json
 ```
 
-`APP_ROOT` must contain `src/kv.c`. The score is the weight of passed checks divided by the total weight, and it is 0 if the code does not build.
+`APP_ROOT` must contain `src/kv.c`. The score is the weight of passed checks divided by the total weight, and it is 0 if the code does not build. Read the `PASS` / `FAIL` lines in the workflow logs, because the script exits 0 even when steps fail.
 
 ### On Windows
 
@@ -123,7 +117,7 @@ Heavier checks carry more weight: crash consistency, corruption detection and bo
 
 ## Keep the verifier private
 
-Everything under `verifier/` is meant to stay hidden from solvers. If you share the task, share only `environment/data/task/`. Publishing `reference_kv.c` gives away the answer.
+The verifier is kept in a separate private repository and is not part of this one. If you share the task, share only `environment/data/task/`.
 
 ## License
 
