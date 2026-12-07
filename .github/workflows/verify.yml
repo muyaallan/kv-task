@@ -6,6 +6,14 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: muyaallan/kv-task-verifier
+          ssh-key: ${{ secrets.VERIFIER_DEPLOY_KEY }}
+          path: verifier
+
+      - name: Header matches verifier copy
+        run: cmp environment/data/task/include/kv_api.h verifier/pristine_api.h
 
       - name: Lay out verifier
         run: |
@@ -15,8 +23,6 @@ jobs:
           cp ref/tests/test_semantics.c ref/tests/test_crash.c ref/tests/test_mem.c tests/
           echo "--- header diff (ignoring whitespace)"
           diff -w pristine_api.h ref/include/kv_api.h | head -40 || true
-          echo "--- crash test modes"
-          grep -n 'argv\|"crash"\|"rot"' tests/test_crash.c || true
           ls -R include tests
 
       - name: Score reference answer
