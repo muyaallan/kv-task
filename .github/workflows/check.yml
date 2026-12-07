@@ -5,6 +5,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: muyaallan/kv-task-verifier
+          token: ${{ secrets.VERIFIER_TOKEN }}
+          path: verifier
       - name: Stage 1 and 2 unit tests
         run: |
           cd verifier/ref
