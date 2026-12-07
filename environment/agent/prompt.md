@@ -4,7 +4,6 @@ Implement the contract in `/app/include/kv_api.h` (read-only; do not edit it) by
 completing `/app/src/kv.c`. Build and test with `make test`, `make asan` and
 `make tsan` from `/app`. Only the contents of `/app/src/` are graded.
 
-
 ## Hard requirements (all are graded)
 
 1. **Bounded memory.** Resident heap must stay within the configured `cache_bytes`
