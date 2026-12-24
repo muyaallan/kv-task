@@ -16,6 +16,10 @@
 
 ---
 
+## Data Science Evaluation
+
+Try the independent [conversion forecasting benchmark](data_science/README.md) with Python 3.12. Its grader lives in the private verifier repository. The instructions below cover the C task.
+
 ## What this repository is
 
 `kv-task` is an evaluation task for systems programming. A solver receives a public header, `kv_api.h`, and must implement a transactional key-value store in `src/kv.c`. The repository also contains the **verifier**, a hidden scorer that rebuilds the submission and tests it against five hard requirements.
