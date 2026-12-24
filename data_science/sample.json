@@ -1,0 +1,371 @@
+{
+  "rows": [
+    {
+      "id": "18",
+      "day": 1,
+      "visits": 5,
+      "clicks": 9,
+      "cohort": "A",
+      "amount": 0,
+      "status_a": 0,
+      "status_b": 0,
+      "converted": 0
+    },
+    {
+      "id": "7",
+      "day": 0,
+      "visits": 4,
+      "clicks": 9,
+      "cohort": "A",
+      "amount": 15,
+      "status_a": 1,
+      "status_b": 1,
+      "converted": 1
+    },
+    {
+      "id": "16",
+      "day": 1,
+      "visits": 8,
+      "clicks": 9,
+      "cohort": "A",
+      "amount": 99,
+      "status_a": 1,
+      "status_b": 1,
+      "converted": 1
+    },
+    {
+      "id": "4",
+      "day": 0,
+      "visits": 9,
+      "clicks": 3,
+      "cohort": "B",
+      "amount": 100000,
+      "status_a": 0,
+      "status_b": 0,
+      "converted": 0
+    },
+    {
+      "id": "402",
+      "day": 40,
+      "visits": 5,
+      "clicks": 8,
+      "cohort": "B",
+      "amount": 49,
+      "status_a": 1,
+      "status_b": 1
+    },
+    {
+      "id": "405",
+      "day": 40,
+      "visits": 5,
+      "clicks": 7,
+      "cohort": "A",
+      "amount": 95,
+      "status_a": 0,
+      "status_b": 1
+    },
+    {
+      "id": "1",
+      "day": 0,
+      "visits": 6,
+      "clicks": 6,
+      "cohort": "A",
+      "amount": 11,
+      "status_a": 0,
+      "status_b": 0,
+      "converted": 0
+    },
+    {
+      "id": "408",
+      "day": 40,
+      "visits": 5,
+      "clicks": 8,
+      "cohort": "B",
+      "amount": null,
+      "status_a": 1,
+      "status_b": 1
+    },
+    {
+      "id": "401",
+      "day": 40,
+      "visits": 0,
+      "clicks": 7,
+      "cohort": "B",
+      "amount": 42,
+      "status_a": 0,
+      "status_b": 1
+    },
+    {
+      "id": "6",
+      "day": 0,
+      "visits": 2,
+      "clicks": 3,
+      "cohort": "A",
+      "amount": 38,
+      "status_a": 0,
+      "status_b": 1,
+      "converted": 0
+    },
+    {
+      "id": "404",
+      "day": 40,
+      "visits": 1,
+      "clicks": 1,
+      "cohort": "A",
+      "amount": 91,
+      "status_a": 0,
+      "status_b": 1
+    },
+    {
+      "id": "9",
+      "day": 0,
+      "visits": 9,
+      "clicks": 7,
+      "cohort": "B",
+      "amount": 8,
+      "status_a": 0,
+      "status_b": 0,
+      "converted": 0
+    },
+    {
+      "id": "14",
+      "day": 1,
+      "visits": 2,
+      "clicks": 2,
+      "cohort": "A",
+      "amount": null,
+      "status_a": 0,
+      "status_b": 0,
+      "converted": 0
+    },
+    {
+      "id": "19",
+      "day": 1,
+      "visits": 9,
+      "clicks": 0,
+      "cohort": "A",
+      "amount": 26,
+      "status_a": 0,
+      "status_b": 1,
+      "converted": 0
+    },
+    {
+      "id": "invalid",
+      "day": -1,
+      "visits": 6,
+      "clicks": 0,
+      "cohort": "A",
+      "amount": 68,
+      "status_a": 0,
+      "status_b": 0,
+      "converted": 0
+    },
+    {
+      "id": "13",
+      "day": 1,
+      "visits": 6,
+      "clicks": 8,
+      "cohort": "B",
+      "amount": 90,
+      "status_a": 1,
+      "status_b": 0,
+      "converted": 1
+    },
+    {
+      "id": "400",
+      "day": 40,
+      "visits": 0,
+      "clicks": 3,
+      "cohort": "A",
+      "amount": 52,
+      "status_a": 0,
+      "status_b": 0
+    },
+    {
+      "id": "3",
+      "day": 0,
+      "visits": 2,
+      "clicks": 4,
+      "cohort": "B",
+      "amount": null,
+      "status_a": 0,
+      "status_b": 0,
+      "converted": 0
+    },
+    {
+      "id": "409",
+      "day": 40,
+      "visits": 8,
+      "clicks": 2,
+      "cohort": "B",
+      "amount": null,
+      "status_a": 0,
+      "status_b": 1
+    },
+    {
+      "id": "2",
+      "day": 0,
+      "visits": 1,
+      "clicks": 3,
+      "cohort": "A",
+      "amount": 73,
+      "status_a": 0,
+      "status_b": 0,
+      "converted": 0
+    },
+    {
+      "id": "15",
+      "day": 1,
+      "visits": 0,
+      "clicks": 2,
+      "cohort": "B",
+      "amount": 47,
+      "status_a": 0,
+      "status_b": 0,
+      "converted": 0
+    },
+    {
+      "id": "11",
+      "day": 1,
+      "visits": 5,
+      "clicks": 2,
+      "cohort": "A",
+      "amount": null,
+      "status_a": 0,
+      "status_b": 0,
+      "converted": 0
+    },
+    {
+      "id": "8",
+      "day": 0,
+      "visits": 7,
+      "clicks": 6,
+      "cohort": "A",
+      "amount": 9,
+      "status_a": 0,
+      "status_b": 1,
+      "converted": 0
+    },
+    {
+      "id": "407",
+      "day": 40,
+      "visits": 5,
+      "clicks": 1,
+      "cohort": "A",
+      "amount": 78,
+      "status_a": 0,
+      "status_b": 1
+    },
+    {
+      "id": "5",
+      "day": 0,
+      "visits": 7,
+      "clicks": 8,
+      "cohort": "B",
+      "amount": 99,
+      "status_a": 1,
+      "status_b": 1,
+      "converted": 1
+    },
+    {
+      "id": "406",
+      "day": 40,
+      "visits": 6,
+      "clicks": 3,
+      "cohort": "B",
+      "amount": null,
+      "status_a": 0,
+      "status_b": 1
+    },
+    {
+      "id": "17",
+      "day": 1,
+      "visits": 1,
+      "clicks": 7,
+      "cohort": "B",
+      "amount": null,
+      "status_a": 0,
+      "status_b": 1,
+      "converted": 0
+    },
+    {
+      "id": "402",
+      "day": 40,
+      "visits": 5,
+      "clicks": 8,
+      "cohort": "B",
+      "amount": 49,
+      "status_a": 1,
+      "status_b": 1
+    },
+    {
+      "id": "12",
+      "day": 1,
+      "visits": 6,
+      "clicks": 6,
+      "cohort": "B",
+      "amount": 10,
+      "status_a": 0,
+      "status_b": 1,
+      "converted": 0
+    },
+    {
+      "id": "403",
+      "day": 40,
+      "visits": 0,
+      "clicks": 3,
+      "cohort": "B",
+      "amount": 78,
+      "status_a": 0,
+      "status_b": 0
+    },
+    {
+      "id": "10",
+      "day": 1,
+      "visits": 4,
+      "clicks": 9,
+      "cohort": "B",
+      "amount": 36,
+      "status_a": 0,
+      "status_b": 0,
+      "converted": 0
+    },
+    {
+      "id": "0",
+      "day": 0,
+      "visits": 6,
+      "clicks": 0,
+      "cohort": "A",
+      "amount": 68,
+      "status_a": 0,
+      "status_b": 0,
+      "converted": 0
+    },
+    {
+      "id": "18",
+      "day": 1,
+      "visits": 5,
+      "clicks": 9,
+      "cohort": "A",
+      "amount": 0,
+      "status_a": 0,
+      "status_b": 0,
+      "converted": 0
+    }
+  ],
+  "pilot": [
+    [
+      5,
+      20
+    ],
+    [
+      5,
+      20
+    ]
+  ],
+  "randomized": true,
+  "offsets": {
+    "status_a": 1,
+    "status_b": -1
+  }
+}
